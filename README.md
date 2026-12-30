@@ -32,3 +32,7 @@ Getestet: JolyWell **JW-BBM005 / B2**, Ingenic T31 / F133-Monitor, Original-Firm
 ### English
 
 Use up to three additional RTSP cameras on your JolyWell JW-BBM005/B2 monitor. Slot 1 remains the original camera. Installation requires UART access to the camera. Subsequent updates work over the local network with a microSD card.
+
+## Lizenz / License
+
+Der eigene HaLowDeck-Quellcode (einschliesslich v3) steht unter der [MIT-Lizenz](LICENSE). Komponenten Dritter behalten ihre jeweiligen [Lizenzen](Drittlizenzen.txt).
