@@ -1,6 +1,6 @@
 # Entwicklungsstand 0.4.0-dev · Build 12
 
-Die öffentlich angebotene Version v3 und der aktuelle Entwicklungsstand unterscheiden sich in der Basisarchitektur. Der Entwicklungsquellcode ist zum Nachvollziehen und Weiterentwickeln verfügbar. Er ersetzt **nicht** das kompatible Installationspaket.
+Die aktuelle Beta verwendet Basis 8 und die signierte Erweiterung Build 12. Der Basis-Installer erzeugt aus dem eigenen Original-App-Abbild exakt den auf der Testkamera geprüften Flash-Stand. v3 bleibt historisch verfügbar und nutzt einen anderen Loader.
 
 ## Auf Hardware bestätigt
 
@@ -22,7 +22,8 @@ Die gemessenen Werte gelten für die getestete Kamera und nicht automatisch für
 
 ## Downloads
 
-- [Öffentliche v3-Installation](../INSTALLATION.md) bleibt unverändert.
+- [Aktuelle Beta-Installation](../INSTALLATION-BETA.md) und [Basis-8-Paket](../Downloads/HaLowDeck-Installation-v0.4.0-beta-Basis8.zip).
+- [Aktueller Build 12](../Downloads/HaLowDeck-v0.4.0-beta.12.jwu).
 - [Aktueller Quellcode](../Entwicklung/README.md), einschließlich Testsource und Build-Anweisungen.
 - [Changelog](../CHANGELOG.md).
-- Ein offizielles neues Installationspaket für 0.4.0 wird separat nach Migrations- und Wiederherstellungstest veröffentlicht.
+- Historische v3-Installation bleibt verfügbar. Die neue Beta wird weiter im selben Repository entwickelt.

@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.4.0-dev – Entwicklungsstand, 31.12.2026
+## 0.4.0-beta.12 – aktueller Beta-Stand, 31.12.2026
 
-Der hier dokumentierte Stand wurde auf der JW-BBM005-Testkamera mit B2-Monitor erprobt. Die veröffentlichte Endanwender-Version bleibt v3, bis ein kompatibles Installations- und Migrationspaket geprüft und veröffentlicht wurde. Produktversionen werden künftig semantisch geführt; die im Gerät angezeigte Buildnummer dient ausschließlich der technischen OTA-Reihenfolge.
+Der hier dokumentierte Stand wurde auf der JW-BBM005-Testkamera mit B2-Monitor erprobt. Basis 8 und die erprobten Beta-Builds 9–12 werden im selben Repository zum Download angeboten. v3 bleibt als historischer Release erhalten. Produktversionen werden künftig semantisch geführt; die im Gerät angezeigte Buildnummer dient ausschließlich der technischen OTA-Reihenfolge.
 
 ### Build 12 – Audio und Benutzeroberfläche
 - Audio-Zeitstempel aus der tatsächlichen Anzahl der übertragenen Samples abgeleitet, statt von schwankenden Zeitstempeln des Originalprozesses.
@@ -50,10 +50,10 @@ Der hier dokumentierte Stand wurde auf der JW-BBM005-Testkamera mit B2-Monitor e
 - Wartungszugang über WLAN als Alternative zur wiederholten UART-Arbeit entwickelt.
 - Offline- und Hardwaretests dokumentiert; nicht als separate öffentliche Versionen veröffentlicht.
 
-### Weiter offen für die öffentliche 0.4.0
+### Weiter offen für den stabilen Release 0.4.0
 - Durchgängig cloudloser Kamerabetrieb mit einem abschaltbaren, dauerhaften lokalen Modus.
 - Einheitliche interne Pfade und MQTT-Themen ohne historische Bezeichnungen, mit geprüfter Migration bestehender Einstellungen.
-- Erstinstallation und Upgrade von v3 auf die neue Basis, einheitliche öffentliche Vertrauenskette und sauberer Speicherwechsel ohne manuelle SSH-Schritte.
+- Weitere Hardwareabnahme der Erstinstallation und des Upgrades von v3 auf die neue Basis, komfortabler Speicherwechsel ohne manuelle SSH-Schritte.
 - Längere Stabilitäts-, Wiederanlauf- und Netzwerktests sowie klare Home-Assistant-Livekameraanleitung.
 
 ## v3 – 30.12.2026, öffentliche Version

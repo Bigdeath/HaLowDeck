@@ -1,4 +1,4 @@
-# HaLowDeck – Entwicklung 0.4.0-dev
+# HaLowDeck – Entwicklung / Beta 0.4.0
 
 Dieser Ordner enthält die weiterentwickelten Quellen, keine Originalfirmware, Gerätekonfigurationen, persönlichen Schlüssel, Hersteller-Zugangsdaten oder vorkompilierten Firmware-Pakete.
 
@@ -29,7 +29,7 @@ Die Medien-Tests benutzen ausschließlich Testbild und künstlichen Ton; sie gre
 
 Die Werkzeuge signieren lokal mit einem selbst verwalteten Ed25519-Schlüssel. Private Schlüssel gehören nie ins Repository. Eine Kamera akzeptiert nur Updates mit dem zu ihrer installierten Basis passenden Prüfschlüssel. Die aktuelle öffentliche v3-Basis ist nicht mit der Entwicklungsbasis 8 kompatibel; ein Wechsel muss gesondert geplant und geprüft werden.
 
-Die Versionsnummer ist unabhängig von der monoton steigenden OTA-Buildnummer. `prepare_release.py --help` beschreibt die Veröffentlichung eines geprüften, vollständigen semantischen Release-Pakets. Der hier dokumentierte Entwicklungsstand ist kein öffentlicher Endanwender-Release.
+Die Versionsnummer ist unabhängig von der monoton steigenden OTA-Buildnummer. `prepare_release.py --help` beschreibt die Veröffentlichung eines geprüften, vollständigen semantischen Release-Pakets. Der aktuelle Beta-Stand ist [öffentlich verfügbar](../README.md); die Veröffentlichung und weitere Entwicklung erfolgen in diesem einen Repository.
 
 [Changelog](../CHANGELOG.md) · [Hardware-Prüfstand](../docs/ENTWICKLUNGSSTAND.md) · [RTSP](../docs/RTSP.md)
 

@@ -1,6 +1,6 @@
 # Lokaler Stream der Originalkamera
 
-Diese Funktion ist im **Entwicklungsstand 0.4.0-dev ab Build 11** vorhanden. In der aktuell veröffentlichten v3 ist nur die Anzeige zusätzlicher RTSP-Quellen auf dem Monitor vorgesehen.
+Diese Funktion ist in der aktuellen **Beta 0.4.0 ab Build 11** enthalten. Die ältere v3 bietet nur die Anzeige zusätzlicher RTSP-Quellen auf dem Monitor.
 
 Aktiviere unter **Baby-Kamera RTSP** den lokalen Server. Die Oberfläche zeigt beide Adressen an. Verwende die WLAN-IP der Kamera.
 

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "product": "HaLowDeck",
+  "channels": {
+    "beta": {
+      "version": "0.4.0-beta.12",
+      "product_version": "0.4.0-dev",
+      "build": 12,
+      "base": 8,
+      "asset": "Downloads/HaLowDeck-v0.4.0-beta.12.jwu",
+      "bytes": 117720,
+      "sha256": "1098638903693ee61ddd6f8988be17d0c8d610565fa5109d3e97237599ec80a8",
+      "notes": "CHANGELOG.md"
+    }
+  }
+}

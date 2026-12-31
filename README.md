@@ -9,13 +9,14 @@ Entwickelt von [Bigdeath](https://github.com/Bigdeath). Der eigene Projektcode s
 
 ## Aktueller Stand
 
-| | Version | Status |
+| Kanal | Version | Installation |
 |---|---|---|
-| Öffentliche Installationspakete | **v3** | [Download und Anleitung](INSTALLATION.md) |
-| Entwicklung | **0.4.0-dev · Build 12** | Auf der Testkamera installiert; [Entwicklungsstand](docs/ENTWICKLUNGSSTAND.md) |
-| Nächste öffentliche Version | **0.4.0** | Erst nach vollständiger Installations- und Wiederherstellungsprüfung |
+| **Beta (aktueller Stand)** | **0.4.0-beta.12 · Build 12** | [Aktuelle Installation](INSTALLATION-BETA.md) · [Basis 8 herunterladen](Downloads/HaLowDeck-Installation-v0.4.0-beta-Basis8.zip) · [Build 12 OTA](Downloads/HaLowDeck-v0.4.0-beta.12.jwu) |
+| Ältere reguläre Version | v3 | [v3-Anleitung](INSTALLATION.md) · [v3-Paket](HaLowDeck-Installation-v3.zip) |
 
-**Wichtig:** Der neue Entwicklungsstand nutzt eine andere fest installierte Basis als v3. Das Build-12-OTA ist kein direktes Update für v3. Es wird nicht als fertiger Endanwender-Download angeboten.
+**Der aktuelle Beta-Stand entspricht der Testkamera.** Neue Beta-Pakete und Quellcode werden im selben GitHub-Repository veröffentlicht. Es gibt keine getrennte private und öffentliche Softwarelinie. Basis 8 nutzt denselben öffentlichen Projektschlüssel wie die aktuellen Beta-OTA-Pakete; ein älterer v3-Loader benötigt zunächst die neue Basis.
+
+[Beta-Updates und Prüfsummen](UPDATES.md) · [Hardware-Prüfstand](docs/ENTWICKLUNGSSTAND.md) · [Changelog](CHANGELOG.md)
 
 ## Funktionen
 
@@ -32,19 +33,18 @@ Entwickelt von [Bigdeath](https://github.com/Bigdeath). Der eigene Projektcode s
 | GitHub-Versionsabfrage in der Weboberfläche | – | ✓ |
 | Vollständiger Cloud-Aus-Schalter | – | in Entwicklung |
 
-## Downloads und Anleitung für v3
+## Downloads
 
-| | Anleitung | Download |
-|---|---|---|
-| Erstinstallation | [Installieren](INSTALLATION.md) | [Installationspaket v3](HaLowDeck-Installation-v3.zip) |
-| Aktualisierung | [Update installieren](UPDATES.md) | [Update v3 (.jwu)](HaLowDeck-v3.jwu) |
-| Wiederherstellung | [Original wiederherstellen](WIEDERHERSTELLUNG.md) | Eigenes Originalbackup |
+| Datei | Zweck |
+|---|---|
+| [Basis 8 Installationspaket](Downloads/HaLowDeck-Installation-v0.4.0-beta-Basis8.zip) | Grundinstallation aus deinem eigenen Original-App-Abbild; identischer getesteter Basisstand |
+| [Beta Build 12](Downloads/HaLowDeck-v0.4.0-beta.12.jwu) | Aktueller signierter Erweiterungsstand für Basis 8 |
+| [Beta Build 11](Downloads/HaLowDeck-v0.4.0-beta.11.jwu) · [10](Downloads/HaLowDeck-v0.4.0-beta.10.jwu) · [9](Downloads/HaLowDeck-v0.4.0-beta.9.jwu) | Frühere erprobte Beta-Builds; für ältere Installationen und Nachvollziehbarkeit |
+| [SHA256](Downloads/SHA256SUMS.txt) · [Öffentlicher Prüfschlüssel](Downloads/public.der) | Integritätsprüfung |
 
-[SHA256-Prüfsummen für v3](SHA256SUMS.txt) · [Changelog](CHANGELOG.md)
+[Installieren](INSTALLATION-BETA.md) · [Aktualisieren](UPDATES.md) · [Wiederherstellung](WIEDERHERSTELLUNG.md)
 
 ![Weboberfläche der veröffentlichten v3 mit Beispieldaten](docs/images/web-desktop.png)
-
-[Mobile Ansicht v3](docs/images/web-mobile.png) · [Update-Menü v3](docs/images/web-ota.png)
 
 ## Testhardware und Kompatibilität
 
@@ -60,6 +60,6 @@ Die native RTSP-Verbindung benötigt keine Tuya-Anmeldung und keinen zusätzlich
 
 ## English
 
-HaLowDeck adds up to three local RTSP cameras to the original JollyWell JW-BBM005/B2 baby monitor. The current public installer is v3. The 0.4.0 development version adds a native camera RTSP server (1080p H.265 and 640×360 H.264, both with audio), SD-independent updates, optional SSH maintenance, and MQTT stream URL discovery. Further release and migration validation is required. Do not install the new development OTA on a v3 base.
+HaLowDeck adds up to three local RTSP cameras to the original JollyWell JW-BBM005/B2 baby monitor. The current beta installer uses base 8 and beta build 12. The 0.4.0 beta adds a native camera RTSP server (1080p H.265 and 640×360 H.264, both with audio), SD-independent updates, optional SSH maintenance, and MQTT stream URL discovery. Use the matching base installer before installing the beta OTA. The historical v3 downloads remain available.
 
 [Development status](docs/ENTWICKLUNGSSTAND.md) · [Changelog](CHANGELOG.md)
