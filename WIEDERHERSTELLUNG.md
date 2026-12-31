@@ -1,3 +1,6 @@
+<!-- HALOWDECK-V3-HINWEIS -->
+> **Gilt für die veröffentlichte Version v3.** Der Entwicklungsstand 0.4.0-dev nutzt eine neue Basis und ist nicht direkt mit v3 kompatibel. [Entwicklungsstand und Kompatibilität](docs/ENTWICKLUNGSSTAND.md).
+
 # Original wiederherstellen
 
 Diese Anleitung gilt nur für das in der [Installationsanleitung](INSTALLATION.md) genannte Gerät. Verwende ausschließlich das eigene Originalbackup. Kamera während eines Flashvorgangs nicht ausschalten.

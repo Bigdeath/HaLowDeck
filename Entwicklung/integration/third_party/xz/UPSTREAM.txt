@@ -1,0 +1,2 @@
+Upstream: https://github.com/tukaani-project/xz-embedded
+Commit: 52f2742ffcc8e19ad8fed94c03b8b16337b28bd0

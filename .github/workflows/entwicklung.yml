@@ -1,0 +1,20 @@
+name: HaLowDeck Entwicklung
+on:
+  push:
+    paths:
+      - 'Entwicklung/**'
+      - '.github/workflows/entwicklung.yml'
+  pull_request:
+    paths:
+      - 'Entwicklung/**'
+      - '.github/workflows/entwicklung.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential ffmpeg python3 openssl
+      - run: sh Entwicklung/tests/run-host-tests.sh

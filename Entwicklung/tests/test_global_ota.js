@@ -1,0 +1,21 @@
+const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
+const names=["auth","logout","token","content","login","hosts","slots","status","ota-state","ota-form","ota-commit","ota-rollback","ota-status","ota-global","ota-global-title","ota-global-message","ota-global-commit","ota-global-details"];
+const nodes=Object.fromEntries(names.map(n=>[n,{hidden:true,disabled:false,textContent:"",classList:{toggle(){}}}]));
+let state="active=1 version=5 previous=0 previous_version=1 pending=2 pending_version=6 attempted=1 floor=6",calls=[],timer;
+const sandbox={document:{getElementById:n=>nodes[n]},fetch:async(url,opt)=>{calls.push([url,opt]);if(url==="/api/ota/commit"){assert.equal(opt.body,"CONFIRM");state="active=2 version=6 previous=1 previous_version=5 pending=0 pending_version=0 attempted=0 floor=6";return {ok:true,json:async()=>({ok:true})}}return {ok:true,json:async()=>({available:true,state})}},confirm:()=>true,setInterval:f=>{timer=f},setTimeout,clearTimeout,AbortController,Date};
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync("integration/web-ui/app.js","utf8"),sandbox);
+vm.runInContext('token="test";passwordMode=true',sandbox);
+(async()=>{
+ await vm.runInContext("refreshOta()",sandbox);
+ assert.equal(nodes["ota-global"].hidden,false);assert.equal(nodes["ota-global-commit"].hidden,false);
+ assert.match(nodes["ota-global-message"].textContent,/10 Minuten/);assert.equal(calls.filter(c=>c[0].endsWith("/commit")).length,0);
+ await timer();assert.equal(calls.filter(c=>c[0].endsWith("/commit")).length,0);
+ await nodes["ota-global-commit"].onclick();
+ assert.equal(calls.filter(c=>c[0].endsWith("/commit")).length,1);
+ assert.equal(nodes["ota-global"].hidden,true);assert.match(nodes["ota-state"].textContent,/Aktive Version: 6/);
+ state="active=1 version=5 previous=0 previous_version=1 pending=0 pending_version=0 attempted=0 floor=6";
+ await vm.runInContext("refreshOta()",sandbox);
+ assert.equal(nodes["ota-global"].hidden,false);assert.equal(nodes["ota-global-commit"].hidden,true);
+ assert.match(nodes["ota-global-message"].textContent,/nicht übernommen oder zurückgesetzt/);
+ console.log("PASS: prominent OTA trial status, no auto-commit, direct explicit commit, fallback notice.");
+})().catch(e=>{console.error(e);process.exit(1)});

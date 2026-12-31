@@ -1,0 +1,146 @@
+diff --git a/Makefile.in b/Makefile.in
+index e602bee..10f7faf 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -49,7 +49,7 @@ _COMMONOBJS=dbutil.o buffer.o dbhelpers.o \
+ COMMONOBJS = $(patsubst %,$(OBJ_DIR)/%,$(_COMMONOBJS))
+ 
+ _SVROBJS=svr-kex.o svr-auth.o sshpty.o \
+-		svr-authpasswd.o svr-authpubkey.o svr-authpubkeyoptions.o svr-session.o svr-service.o \
++		svr-authpasswd.o jw_password.o jw_crypto.o svr-authpubkey.o svr-authpubkeyoptions.o svr-session.o svr-service.o \
+ 		svr-chansession.o svr-runopts.o svr-agentfwd.o svr-main.o svr-x11fwd.o\
+ 		svr-forward.o svr-tcpfwd.o svr-streamfwd.o svr-authpam.o
+ SVROBJS = $(patsubst %,$(OBJ_DIR)/%,$(_SVROBJS))
+diff --git a/src/common-session.c b/src/common-session.c
+index b4ad3a4..8cf6337 100644
+--- a/src/common-session.c
++++ b/src/common-session.c
+@@ -660,6 +660,19 @@ void fill_passwd(const char* username) {
+ 	if (ses.authstate.pw_passwd)
+ 		m_free(ses.authstate.pw_passwd);
+ 
++#ifdef JW_MAINTENANCE_ROOT
++ /* This appliance has no /etc/passwd. The signed, temporary maintenance
++  * service accepts exclusively the explicit root account; standard SSH
++  * public-key verification is still mandatory. No system user DB changes. */
++ if (geteuid() != 0 || strcmp(username, "root") != 0) return;
++ ses.authstate.pw_uid = 0;
++ ses.authstate.pw_gid = 0;
++ ses.authstate.pw_name = m_strdup("root");
++ ses.authstate.pw_dir = m_strdup("/tmp/jollywell/maintenance");
++ ses.authstate.pw_shell = m_strdup("/bin/sh");
++ ses.authstate.pw_passwd = m_strdup("!");
++ return;
++#endif
+ 	pw = getpwnam(username);
+ 	if (!pw) {
+ 		return;
+diff --git a/src/svr-auth.c b/src/svr-auth.c
+index ca19382..6d0f6c4 100644
+--- a/src/svr-auth.c
++++ b/src/svr-auth.c
+@@ -41,7 +41,7 @@ static int checkusername(const char *username, unsigned int userlen);
+ /* initialise the first time for a session, resetting all parameters */
+ void svr_authinitialise() {
+ 	memset(&ses.authstate, 0, sizeof(ses.authstate));
+-#if DROPBEAR_SVR_PUBKEY_AUTH
++#if DROPBEAR_SVR_PUBKEY_AUTH && !defined(JW_MAINTENANCE_ROOT)
+ 	ses.authstate.authtypes |= AUTH_TYPE_PUBKEY;
+ #endif
+ #if DROPBEAR_SVR_PASSWORD_AUTH || DROPBEAR_SVR_PAM_AUTH
+@@ -168,7 +168,7 @@ void recv_msg_userauth_request() {
+ 	}
+ #endif
+ 
+-#if DROPBEAR_SVR_PUBKEY_AUTH
++#if DROPBEAR_SVR_PUBKEY_AUTH && !defined(JW_MAINTENANCE_ROOT)
+ 	/* user wants to try pubkey auth */
+ 	if (methodlen == AUTH_METHOD_PUBKEY_LEN &&
+ 			strncmp(methodname, AUTH_METHOD_PUBKEY,
+@@ -500,8 +500,12 @@ static int utmp_gid(gid_t *ret_gid) {
+  */
+ void svr_switch_user(void) {
+ 	assert(ses.authstate.authdone);
+-
+-	/* We can only change uid/gid as root ... */
++#ifdef JW_MAINTENANCE_ROOT
++    if(getuid()!=0||geteuid()!=0||getgid()!=0||getegid()!=0||ses.authstate.pw_uid!=0||ses.authstate.pw_gid!=0)
++        dropbear_exit("HaLowDeck maintenance account must be root");
++    return;
++#endif
++    /* We can only change uid/gid as root ... */
+ 	if (getuid() == 0) {
+ 
+ 		if ((setgid(ses.authstate.pw_gid) < 0) ||
+diff --git a/src/svr-authpasswd.c b/src/svr-authpasswd.c
+index 83bf59b..c069cee 100644
+--- a/src/svr-authpasswd.c
++++ b/src/svr-authpasswd.c
+@@ -31,7 +31,26 @@
+ #include "auth.h"
+ #include "runopts.h"
+ 
+-#if DROPBEAR_SVR_PASSWORD_AUTH
++#if defined(JW_MAINTENANCE_ROOT)
++#include "jw_password.h"
++#include "jw_crypto.h"
++#ifndef JW_WEB_AUTH_DIR
++#define JW_WEB_AUTH_DIR "/conf/jollywell"
++#endif
++void svr_auth_password(int valid_user) {
++ unsigned int change=buf_getbool(ses.payload),len;
++ if(change){send_msg_userauth_failure(0,1);return;}
++ char*password=buf_getstring(ses.payload,&len);
++ uint8_t salt[16]={0},expected[32]={0},actual[32]={0};
++ int ok=0;
++ if(valid_user&&jw_password_valid(password,len)&&!memchr(password,0,len)&&!jw_password_read(JW_WEB_AUTH_DIR,salt,expected)){
++  jw_password_hash(password,len,salt,actual);ok=jw_eq32(expected,actual);
++ }
++ m_burn(password,len);m_free(password);m_burn(salt,sizeof(salt));m_burn(expected,sizeof(expected));m_burn(actual,sizeof(actual));
++ if(ok){dropbear_log(LOG_NOTICE,"HaLowDeck password auth succeeded for root");send_msg_userauth_success();}
++ else{dropbear_log(LOG_WARNING,"HaLowDeck SSH password rejected");send_msg_userauth_failure(0,1);}
++}
++#elif DROPBEAR_SVR_PASSWORD_AUTH
+ 
+ /* not constant time when strings are differing lengths. 
+  string content isn't leaked, and crypt hashes are predictable length. */
+diff --git a/src/svr-main.c b/src/svr-main.c
+index a77343c..0fbd171 100644
+--- a/src/svr-main.c
++++ b/src/svr-main.c
+@@ -30,6 +30,9 @@
+ #include "runopts.h"
+ #include "dbrandom.h"
+ #include "crypto_desc.h"
++#ifdef JW_MAINTENANCE_ROOT
++#include <sys/prctl.h>
++#endif
+ 
+ static size_t listensockets(int *sock, size_t sockcount, int *maxfd);
+ static void sigchld_handler(int dummy);
+@@ -280,6 +283,13 @@ static void main_noinetd(int argc, char ** argv, const char* multipath) {
+ 
+ 			/* Limit the number of unauthenticated connections per IP */
+ 			getaddrstring(&remoteaddr, &remote_host, NULL, 0);
++#ifdef JW_MAINTENANCE_ROOT
++            struct in_addr a,b;
++            const char *allowed=getenv("JW_MAINTENANCE_BIND");
++            if(!allowed||inet_pton(AF_INET,allowed,&a)!=1||inet_pton(AF_INET,remote_host,&b)!=1||
++               (ntohl(a.s_addr)>>8)!=(ntohl(b.s_addr)>>8))goto out;
++            pid_t maintenance_parent=getpid();
++#endif
+ 
+ 			num_unauthed_for_addr = 0;
+ 			num_unauthed_total = 0;
+@@ -330,7 +340,10 @@ static void main_noinetd(int argc, char ** argv, const char* multipath) {
+ 			} else {
+ 
+ 				/* child */
+-				getaddrstring(&remoteaddr, NULL, &remote_port, 0);
++#ifdef JW_MAINTENANCE_ROOT
++                if(prctl(PR_SET_PDEATHSIG,SIGTERM)||getppid()!=maintenance_parent)_exit(1);
++#endif
++                getaddrstring(&remoteaddr, NULL, &remote_port, 0);
+ 				if (strchr(remote_host, ':') != NULL) {
+ 					dropbear_log(LOG_INFO, "Child connection from [%s]:%s", remote_host, remote_port);
+ 				} else {

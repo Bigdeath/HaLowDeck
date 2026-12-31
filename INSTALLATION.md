@@ -1,3 +1,6 @@
+<!-- HALOWDECK-V3-HINWEIS -->
+> **Gilt für die veröffentlichte Version v3.** Der Entwicklungsstand 0.4.0-dev nutzt eine neue Basis und ist nicht direkt mit v3 kompatibel. [Entwicklungsstand und Kompatibilität](docs/ENTWICKLUNGSSTAND.md).
+
 # Installation
 
 **Kompatibel:** JolyWell JW-BBM005 / B2, Ingenic T31, Allwinner F133-Monitor, Original-Firmware 2.43.1153. Andere Revisionen wurden nicht geprüft.

@@ -1,3 +1,6 @@
+<!-- HALOWDECK-V3-HINWEIS -->
+> **Gilt für die veröffentlichte Version v3.** Der Entwicklungsstand 0.4.0-dev nutzt eine neue Basis und ist nicht direkt mit v3 kompatibel. [Entwicklungsstand und Kompatibilität](docs/ENTWICKLUNGSSTAND.md).
+
 # Updates installieren
 
 Updates lassen sich nach der Erstinstallation direkt über die Weboberfläche der Kamera installieren. Du brauchst keine UART-Verbindung mehr. Eine kompatible microSD-Karte muss in der Kamera stecken und mindestens 4 MiB freien Speicher haben. Während der Aktualisierung die Kamera nicht ausschalten.

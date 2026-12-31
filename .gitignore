@@ -119,3 +119,17 @@
 !/Entwicklung/web-ui/halowdeck.svg
 !/Entwicklung/web-ui/index.html
 !/Entwicklung/web-ui/style.css
+
+# HaLowDeck: Entwicklung nur mit Quellcode, keine privaten Schlüssel oder Builddaten.
+/Privat/
+/Archiv/
+**/*.pem
+**/*.key
+Entwicklung/**/build/
+Entwicklung/**/__pycache__/
+Entwicklung/**/node_modules/
+Entwicklung/**/*.bin
+Entwicklung/**/*.jwu
+Entwicklung/**/*.der
+Entwicklung/**/*.zip
+Entwicklung/**/*.xz

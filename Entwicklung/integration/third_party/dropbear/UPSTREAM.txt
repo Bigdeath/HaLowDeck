@@ -1,0 +1,11 @@
+Dropbear SSH 2026.95
+Official source: https://github.com/mkj/dropbear
+Tag DROPBEAR_2026.95, commit c83774d6d8271172def0d430af521b4605133e0d
+License: see LICENSE.
+This maintenance-only build has explicit root account mapping for the appliance
+(no /etc/passwd change), HaLowDeck JWA1 password verification, no SSH key login,
+no forwarding or SFTP, and local IPv4 subnet limiting. SHA256/PBKDF2 functions
+are the original HaLowDeck integration code jw_crypto.c/jw_password.c.
+Copy localoptions.h and the two HaLowDeck C/H pairs into source (src for C/H),
+apply the patch to the pinned source, configure static musl target and build
+PROGRAMS="dropbear dropbearkey" MULTI=1. The signed OTA resource uses XZ Embedded.
